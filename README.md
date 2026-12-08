@@ -1,66 +1,113 @@
 # ncursys
 
-A terminal-based tool writen in curses to visualize hard disk usage.
+An interactive terminal disk usage viewer with a navigable tree, written in C with ncurses.
 
-## Dependencies
+![ncursys demo](docs/demo.gif)
 
-- [glib](https://gitlab.gnome.org/GNOME/glib) (>= 2.x)
-- ncurses, wide-character build (`ncursesw`)
-- A C compiler (gcc or clang)
-- pkg-config
+ncursys scans a directory and shows it as a tree that you can expand and
+collapse in place, so you can follow several branches at once and see
+exactly where your space went.
 
-### Installing dependencies
+## Features
 
-**Debian / Ubuntu:**
+- **Expandable tree view**: open and close directories in place, without
+  losing sight of the rest of the hierarchy
+- **Parent-relative percentages** with a bar for every entry
+- **Per-directory counts** of items, subdirectories and files
+- **Accurate sizes**: allocated blocks are counted like `du`, directories
+  included, and hard links are counted only once
+- **Fast**: scans with multiple worker threads
+- **`-x`** to stay on one filesystem, like `du -x`
 
-    sudo apt install build-essential pkg-config libglib2.0-dev libncursesw5-dev
+### How it compares
 
-**Gentoo:**
+| Tool       | Interactive | Tree expands in place | % of parent | File/dir counts |
+|------------|:-----------:|:---------------------:|:-----------:|:---------------:|
+| **ncursys**| yes         | yes                   | yes         | yes             |
+| ncdu / gdu | yes         | no (one level at a time) | yes      | partial         |
+| dust       | no          | static output         | yes         | no              |
 
-    sudo emerge dev-libs/glib sys-libs/ncurses virtual/pkgconfig
-
-**Fedora:**
-
-    sudo dnf install gcc make pkgconf-pkg-config glib2-devel ncurses-devel
-
-## Building from source
-
-    make
-
-This produces a `ncursys` binary in the project root.
-
-## Installing
-
-### From source
-
-    sudo make install
-
-(if you add an `install` target — see note below)
+## Installation
 
 ### Gentoo
 
-Available via [GURU](https://github.com/gentoo/guru):
+Available in the [GURU](https://github.com/gentoo/guru) overlay:
 
     sudo eselect repository enable guru
     sudo emerge --sync guru
     sudo emerge app-misc/ncursys
 
+### Debian / Ubuntu
+
+A prebuilt `.deb` package (amd64) is attached to the
+[latest release](https://github.com/JimiGR1/ncursys/releases/latest).
+Download it from there, or from the command line, and install it with apt:
+
+    wget https://github.com/JimiGR1/ncursys/releases/download/v2.0.0/ncursys_2.0.0-1_amd64.deb
+    sudo apt install ./ncursys_2.0.0-1_amd64.deb
+
+### From source
+
+See [Building from source](#building-from-source) below.
+
+## Building from source
+
+### Dependencies
+
+- [GLib](https://gitlab.gnome.org/GNOME/glib) 2.x
+- ncurses, wide-character build (`ncursesw`)
+- A C compiler (gcc or clang)
+- [Meson](https://mesonbuild.com) and Ninja
+- pkg-config
+
+**Debian / Ubuntu:**
+
+    sudo apt install build-essential meson ninja-build pkgconf libglib2.0-dev libncurses-dev
+
+**Fedora:**
+
+    sudo dnf install gcc meson ninja-build pkgconf-pkg-config glib2-devel ncurses-devel
+
+**Arch Linux:**
+
+    sudo pacman -S base-devel meson ninja pkgconf glib2 ncurses
+
+**Gentoo:**
+
+    sudo emerge dev-libs/glib sys-libs/ncurses dev-build/meson virtual/pkgconfig
+
+### Build and install
+
+    meson setup build
+    meson compile -C build
+    sudo meson install -C build
+
+This installs `ncursys` to `/usr/local/bin` by default. To install
+somewhere else, pass a prefix to the setup step, for example
+`meson setup build --prefix=/usr`.
+
+A plain `Makefile` is also included for quick builds (`make`), but Meson is
+the recommended build system.
+
 ## Usage
 
     ncursys <path> [--threads=N] [-x]
-	'q' to exit
 
-### Arguments
+| Argument                  | Required | Description                                          |
+|---------------------------|----------|------------------------------------------------------|
+| `<path>`                  | Yes      | Directory to scan.                                   |
+| `--threads=N`             | No       | Number of worker threads (default: CPU count + 2).   |
+| `-x`					 	| No       | Skip directories on other filesystems, like `du -x`. |
 
-| Argument           | Required | Description                                        |
-|--------------------|----------|----------------------------------------------------|
-| `<path>`           | Yes      | The directory path to scan/process.                |
-| `--threads=N`      | No       | Number of worker threads to use (default: CPU + 2).      |
-| `-x`, `--one-file-system` | No | Skip directories on other filesystems, like `du -x`. |
+### Keys
 
-Sizes are computed like `du`: allocated blocks are counted, directories included, and hard links are counted once.
+| Key | Action |
+|-----|--------|
+| `q` | Quit   |
 
 ### Examples
+
+Scan the whole system:
 
     sudo ncursys /
 
@@ -68,14 +115,14 @@ Scan only the root filesystem (skips `/proc`, `/sys` and other mounts):
 
     sudo ncursys -x /
 
-Run with a custom thread count:
+Scan a home directory with 8 threads:
 
     ncursys /home/user --threads=8
 
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE) for the full text.
+GPL-3.0-or-later. See [LICENSE](LICENSE) for the full text.
 
 ## Author
 
-Dimitris Trivizakis — dim.trivizakis@yandex.com
+Dimitris Trivizakis, dim.trivizakis@yandex.com
