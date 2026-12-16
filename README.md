@@ -12,12 +12,14 @@ exactly where your space went.
 
 - **Expandable tree view**: open and close directories in place, without
   losing sight of the rest of the hierarchy
+- **Live updates while scanning**: the scan runs in the background and the
+  tree refreshes as it goes, so you can start exploring before it finishes
 - **Parent-relative percentages** with a bar for every entry
 - **Per-directory counts** of items, subdirectories and files
 - **Accurate sizes**: allocated blocks are counted like `du`, directories
   included, and hard links are counted only once
-- **Fast**: scans with multiple worker threads
-- **`-x`** to stay on one filesystem, like `du -x`
+- **Multithreaded scanning**: uses CPU count + 2 worker threads by default
+- **`-x` / `--one-file-system`** to stay on one filesystem, like `du -x`
 
 ### How it compares
 
@@ -91,19 +93,21 @@ the recommended build system.
 
 ## Usage
 
-    ncursys <path> [--threads=N] [-x]
+    ncursys <path> [--threads=N] [-x | --one-file-system]
 
 | Argument                  | Required | Description                                          |
 |---------------------------|----------|------------------------------------------------------|
 | `<path>`                  | Yes      | Directory to scan.                                   |
 | `--threads=N`             | No       | Number of worker threads (default: CPU count + 2).   |
-| `-x`					 	| No       | Skip directories on other filesystems, like `du -x`. |
+| `-x`, `--one-file-system` | No       | Skip directories on other filesystems, like `du -x`. |
 
 ### Keys
 
-| Key | Action |
-|-----|--------|
-| `q` | Quit   |
+| Key       | Action                       |
+|-----------|------------------------------|
+| `↑` / `↓` | Move up / down               |
+| `Enter`   | Expand / collapse directory  |
+| `q`       | Quit                         |
 
 ### Examples
 
