@@ -48,6 +48,11 @@ Download it from there, or from the command line, and install it with apt:
     wget https://github.com/JimiGR1/ncursys/releases/download/v2.0.0/ncursys_2.0.0-1_amd64.deb
     sudo apt install ./ncursys_2.0.0-1_amd64.deb
 
+Or install it with [deb-get](https://github.com/wimpysworld/deb-get), which
+also keeps it up to date (`deb-get upgrade`):
+
+    deb-get install ncursys
+	
 ### From source
 
 See [Building from source](#building-from-source) below.
