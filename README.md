@@ -1,5 +1,11 @@
 # ncursys
 
+[![Build](https://github.com/JimiGR1/ncursys/actions/workflows/build.yml/badge.svg)](https://github.com/JimiGR1/ncursys/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/JimiGR1/ncursys)](https://github.com/JimiGR1/ncursys/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/github/license/JimiGR1/ncursys)](LICENSE)
+[![Packaging status](https://repology.org/badge/tiny-repos/ncursys.svg)](https://repology.org/project/ncursys/versions)
+[![deb-get](https://img.shields.io/badge/deb--get-available-blue)](https://github.com/wimpysworld/deb-get)
+
 An interactive terminal disk usage viewer with a navigable tree, written in C with ncurses.
 
 ![ncursys demo](docs/demo.gif)
@@ -53,6 +59,12 @@ also keeps it up to date (`deb-get upgrade`):
 
     deb-get install ncursys
 	
+### macOS / Homebrew
+
+Available from the JimiGR1/tap Homebrew tap (works on macOS and on Linux with Homebrew):
+
+	brew install jimigr1/tap/ncursys
+	
 ### From source
 
 See [Building from source](#building-from-source) below.
@@ -82,6 +94,13 @@ See [Building from source](#building-from-source) below.
 **Gentoo:**
 
     sudo emerge dev-libs/glib sys-libs/ncurses dev-build/meson virtual/pkgconfig
+	
+**macOS (Homebrew):**
+
+	brew install meson ninja pkgconf glib ncurses
+	export PKG_CONFIG_PATH="$(brew --prefix ncurses)/lib/pkgconfig:$PKG_CONFIG_PATH"
+
+Homebrew's ncurses is needed because the ncurses that ships with macOS does not provide ncursesw for pkg-config.
 
 ### Build and install
 
